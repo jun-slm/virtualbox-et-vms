@@ -1,45 +1,46 @@
 # Configuration de machines virtuelles sous VirtualBox (TinyCore et Ubuntu)
 
-Ce guide détaille la mise en place, la configuration et l'administration de machines virtuelles sous VirtualBox, réalisé dans le cadre de la SAE sur les postes de développement Linux en première année de BUT Informatique à l'IUT de Vélizy.
+**Auteur :** Junaid Saleem , BUT Informatique
 
-## 1\. Environnement TinyCore Linux
+**Contexte :** SAE « Installation d’un poste pour le développement ».
 
-TinyCore est une distribution Linux extrêmement légère (de l'ordre de quelques dizaines de mégaoctets) conçue pour fonctionner entièrement en mémoire vive (RAM).
+## Objectif
 
-### Objectifs et manipulation
+Mettre en place et configurer des machines virtuelles sous VirtualBox (TinyCore et Ubuntu 24.04), gérer les utilisateurs, installer les Guest Additions et configurer des dossiers partagés.
 
--   **Démarrage minimaliste :** Lancement rapide et analyse du comportement d'un système sans stockage persistant par défaut.
-    
--   **Gestion des extensions :** Chargement à la demande d'outils et de paquets supplémentaires via l'outil de gestion de paquets de la distribution.
-    
--   **Persistance des données :** Configuration des mécanismes de sauvegarde (backup) et de restauration pour conserver les configurations utilisateur et les fichiers d'une session à l'autre après redémarrage.
-    
+## 1. Environnement TinyCore Linux
 
-## 2\. Configuration d'une machine virtuelle Ubuntu 24.04 LTS
+TinyCore est une distribution Linux extrêmement légère conçue pour fonctionner entièrement en mémoire vive (RAM).
+
+### 1.1 Objectifs et manipulations
+* Démarrage minimaliste et analyse du comportement d'un système sans stockage persistant par défaut.
+* Gestion des extensions et chargement à la demande d'outils et de paquets supplémentaires.
+* Configuration des mécanismes de persistance des données pour conserver les configurations utilisateur d'une session à l'autre.
+
+## 2. Configuration d’une machine virtuelle Ubuntu 24.04 LTS
 
 Ce volet aborde l'administration de base d'un système Linux complet destiné au développement.
 
-### Gestion des utilisateurs et des privilèges
+### 2.1 Gestion des utilisateurs et des privilèges
+* **Création de comptes :** Ajout d’utilisateurs secondaires avec des répertoires personnels dédiés.
+* **Groupe sudo :** Configuration des droits d'administration en rattachant l'utilisateur au groupe `sudo` pour exécuter des commandes privilégiées.
 
--   **Création de comptes :** Ajout d'utilisateurs secondaires avec des répertoires personnels dédiés.
-    
--   **Groupe sudo :** Configuration des droits d'administration en rattachant l'utilisateur au groupe `sudo` pour l'exécution de commandes privilégiées avec la commande `sudo`.
-    
+### 2.2 Installation des Guest Additions
+* **Prérequis :** Installation des dépendances et des en-têtes du noyau pour compiler les modules.
+* **Montage de l'ISO :** Insertion de l'image des outils invités VirtualBox.
+* **Fonctionnalités :** Activation de l'ajustement dynamique de la résolution d'écran et du presse-papiers partagé.
 
-### Amélioration de l'ergonomie et de l'intégration (Guest Additions)
+### 2.3 Configuration de dossiers partagés
+* **Mise en place :** Définition d'un dossier sur la machine hôte accessible depuis la machine virtuelle invitée.
+* **Montage :** Utilisation des commandes de montage VirtualBox (`vboxsf`) et gestion des permissions d'accès pour l'utilisateur.
 
--   **Installation des outils invités :** Montage de l'image ISO des Guest Additions de VirtualBox dans la machine virtuelle.
-    
--   **Compilation et dépendances :** Installation des outils nécessaires (`build-essential`, `linux-headers`) pour compiler les modules du noyau.
-    
--   **Fonctionnalités activées :** Ajustement dynamique de la résolution d'écran lors du redimensionnement de la fenêtre, et activation du presse-papiers partagé entre l'hôte et l'invité.
-    
+## Compétences travaillées
 
-### Partage de fichiers (Dossiers partagés)
-
--   **Mise en place :** Définition d'un dossier sur la machine hôte (Windows ou Linux) accessible depuis la machine virtuelle invitée.
-    
--   **Montage et permissions :** Utilisation des commandes de montage de dossiers partagés VirtualBox (`vboxsf`) et ajout de l'utilisateur au groupe idoine pour manipuler les fichiers sans nécessiter les privilèges root à chaque accès.
+- Création et paramétrage de machines virtuelles sous VirtualBox.
+- Utilisation de systèmes ultra-légers (TinyCore) et standard (Ubuntu 24.04).
+- Gestion des utilisateurs et des privilèges administratifs (groupe sudo).
+- Intégration système (Guest Additions et dossiers partagés).
 
 ## Auteur
-* **Junaid Saleem** - [GitHub](https://github.com/jun-slm)
+
+Junaid Saleem - [LinkedIn](https://linkedin.com/in/junaidsaleem-contact)
