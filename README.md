@@ -1,29 +1,45 @@
-# Configuration de postes de développement sous VirtualBox (TinyCore et Ubuntu 24.04)
+# Configuration de machines virtuelles sous VirtualBox (TinyCore et Ubuntu)
 
-Mise en place, administration et configuration de machines virtuelles sous VirtualBox dans le cadre du projet de 1re année de BUT Informatique (IUT de Vélizy).
+Ce guide détaille la mise en place, la configuration et l'administration de machines virtuelles sous VirtualBox, réalisé dans le cadre de la SAE sur les postes de développement Linux en première année de BUT Informatique à l'IUT de Vélizy.
 
-## 1. TinyCore Linux (Environnement minimaliste)
+## 1\. Environnement TinyCore Linux
 
-* **Objectif :** Découverte d'une distribution Linux ultra-légère fonctionnant intégralement en mémoire vive (RAM).
-* **Travaux réalisés :**
-  * Création d'une machine virtuelle à faibles ressources matérielles sous VirtualBox.
-  * Compréhension de la persistance des données (sauvegarde des configurations sur disque virtuel) et installation d'extensions logicielles.
+TinyCore est une distribution Linux extrêmement légère (de l'ordre de quelques dizaines de mégaoctets) conçue pour fonctionner entièrement en mémoire vive (RAM).
 
-## 2. Ubuntu 24.04 LTS (Poste de travail complet)
+### Objectifs et manipulation
 
-### Gestion des utilisateurs et droits d'administration
-* Création de comptes utilisateurs standards dédiés au développement (`adduser` / `useradd`).
-* Attribution des privilèges d'administration par l'ajout de l'utilisateur au **groupe `sudo`** (`usermod -aG sudo <utilisateur>`).
-* Vérification de l'élévation des privilèges via l'exécution de commandes administratives.
+-   **Démarrage minimaliste :** Lancement rapide et analyse du comportement d'un système sans stockage persistant par défaut.
+    
+-   **Gestion des extensions :** Chargement à la demande d'outils et de paquets supplémentaires via l'outil de gestion de paquets de la distribution.
+    
+-   **Persistance des données :** Configuration des mécanismes de sauvegarde (backup) et de restauration pour conserver les configurations utilisateur et les fichiers d'une session à l'autre après redémarrage.
+    
 
-### Ergonomie et intégration hôte-invité (Guest Additions)
-* Montage de l'image ISO des **VirtualBox Guest Additions** depuis le menu périphériques de la VM.
-* Installation des paquets prérequis à la compilation des modules noyau (`build-essential`, `dkms`, `linux-headers-$(uname -r)`).
-* Exécution du script d'installation (`VBoxLinuxAdditions.run`) et redémarrage pour activer l'ajustement automatique de la résolution d'écran et le presse-papiers partagé.
+## 2\. Configuration d'une machine virtuelle Ubuntu 24.04 LTS
+
+Ce volet aborde l'administration de base d'un système Linux complet destiné au développement.
+
+### Gestion des utilisateurs et des privilèges
+
+-   **Création de comptes :** Ajout d'utilisateurs secondaires avec des répertoires personnels dédiés.
+    
+-   **Groupe sudo :** Configuration des droits d'administration en rattachant l'utilisateur au groupe `sudo` pour l'exécution de commandes privilégiées avec la commande `sudo`.
+    
+
+### Amélioration de l'ergonomie et de l'intégration (Guest Additions)
+
+-   **Installation des outils invités :** Montage de l'image ISO des Guest Additions de VirtualBox dans la machine virtuelle.
+    
+-   **Compilation et dépendances :** Installation des outils nécessaires (`build-essential`, `linux-headers`) pour compiler les modules du noyau.
+    
+-   **Fonctionnalités activées :** Ajustement dynamique de la résolution d'écran lors du redimensionnement de la fenêtre, et activation du presse-papiers partagé entre l'hôte et l'invité.
+    
 
 ### Partage de fichiers (Dossiers partagés)
-* Configuration d'un répertoire partagé entre le système hôte et la VM Ubuntu dans les paramètres de VirtualBox (montage automatique).
-* Ajout de l'utilisateur courant au groupe système **`vboxsf`** (`sudo usermod -aG vboxsf $USER`) afin d'obtenir les droits de lecture et d'écriture dans `/media/sf_<nom_du_dossier>`.
 
-## Auteurs
+-   **Mise en place :** Définition d'un dossier sur la machine hôte (Windows ou Linux) accessible depuis la machine virtuelle invitée.
+    
+-   **Montage et permissions :** Utilisation des commandes de montage de dossiers partagés VirtualBox (`vboxsf`) et ajout de l'utilisateur au groupe idoine pour manipuler les fichiers sans nécessiter les privilèges root à chaque accès.
+
+## Auteur
 * **Junaid Saleem** - [GitHub](https://github.com/jun-slm)
